@@ -9,8 +9,8 @@ const ISLAND_COLUMNS = [
         items: [
           ["L-52", 1, 1, 1, 2], ["L-53", 2, 1, 1, 1],
           ["L-51", 2, 2, 1, 1],
-          ["PILLAR", 1, 3, 1, 1], ["L-49", 2, 3, 1, 1],
-          ["L-48", 1, 4, 1, 1], ["L-47", 2, 4, 1, 1],
+          ["L-48", 1, 3, 1, 2], ["L-49", 2, 3, 1, 1],
+          ["L-47", 2, 4, 1, 1],
           ["L-44", 1, 5, 1, 2], ["L-45", 2, 5, 1, 1],
           ["L-43", 2, 6, 1, 1]
         ]
@@ -51,14 +51,14 @@ const ISLAND_COLUMNS = [
     id: "K",
     blocks: [
       {
-        cols: 2, rows: 6,
+        cols: 2, rows: 5,
+        rowHeights: "27px 27px 27px 41px 41px",
         items: [
           ["K-54", 1, 1, 1, 1], ["K-53", 2, 1, 1, 1],
           ["K-52", 1, 2, 1, 1], ["K-51", 2, 2, 1, 1],
-          ["K-50", 1, 3, 1, 1], ["K-49", 2, 3, 1, 1],
-          ["K-48", 1, 4, 1, 1], ["K-47", 2, 4, 1, 1],
-          ["K-46", 1, 5, 1, 1], ["K-45", 2, 5, 1, 1],
-          ["K-44", 1, 6, 1, 1], ["K-43", 2, 6, 1, 1]
+          ["K-48", 1, 3, 1, 1], ["K-45", 2, 3, 1, 2],
+          ["K-46", 1, 4, 1, 1],
+          ["K-44", 1, 5, 1, 1], ["K-43", 2, 5, 1, 1]
         ]
       },
       {
@@ -610,7 +610,11 @@ function createBoothCell(code, options = {}) {
   cell.style.setProperty("--cat-color", cat.color);
   cell.dataset.category = vendor.category;
 
+  cell.addEventListener("pointerdown", () => {
+    hideHoverTooltip();
+  });
   cell.addEventListener("mouseenter", (e) => {
+    if (e.pointerType === "touch") return;
     vendor.booths.forEach(c => document.querySelectorAll(`.booth-cell[data-code="${c}"]`).forEach(el => el.classList.add("is-hovered")));
     showHoverTooltip(e, code, vendor, cat);
   });
@@ -669,7 +673,7 @@ function renderFloorplan() {
       const grid = document.createElement("div");
       grid.className = "block-grid";
       grid.style.gridTemplateColumns = block.colWidths || `repeat(${block.cols}, var(--cell-w))`;
-      grid.style.gridTemplateRows = `repeat(${block.rows}, var(--cell-h))`;
+      grid.style.gridTemplateRows = block.rowHeights || `repeat(${block.rows}, var(--cell-h))`;
       block.items.forEach(([code, gc, gr, cs, rs]) => {
         if (code === "PILLAR") {
           const pillar = document.createElement("div");
@@ -736,6 +740,8 @@ function syncTopPHeight() {
 }
 
 function showHoverTooltip(e, code, vendor, cat) {
+  if (floatPopover.style.display === "block" || selectedBoothCode) return;
+
   document.getElementById("ttCode").textContent = code;
   document.getElementById("ttCat").textContent = cat.name;
   document.getElementById("ttName").textContent = vendor.ko;
@@ -748,6 +754,10 @@ function showHoverTooltip(e, code, vendor, cat) {
 }
 
 function moveHoverTooltip(e) {
+  if (floatPopover.style.display === "block" || selectedBoothCode) {
+    hideHoverTooltip();
+    return;
+  }
   const rect = hoverTooltip.getBoundingClientRect();
   let left = e.clientX + 14;
   let top = e.clientY - 46;
@@ -773,12 +783,19 @@ function openFloatPopover(code, vendor, cat, posX, posY) {
   }
 
   const merged = MERGED_BOOTHS[code];
+  const customSizes = {
+    "L-48": "2부스 병합(1×2)",
+    "K-46": "1.5부스 확장",
+    "K-44": "1.5부스 확장",
+    "K-45": "3부스 병합(1×3)"
+  };
+
   document.getElementById("fpHeader").style.backgroundColor = cat.color;
   document.getElementById("fpCategory").textContent = cat.name;
   document.getElementById("fpTitle").textContent = vendor.ko;
   document.getElementById("fpEn").textContent = vendor.en || "국문 간판 전용 출품업체";
   document.getElementById("fpBooth").textContent = vendor.booths.join(", ");
-  document.getElementById("fpSize").textContent = merged ? merged[2] : "1부스 (표준)";
+  document.getElementById("fpSize").textContent = customSizes[code] || (merged ? merged[2] : "1부스 (표준)");
   document.getElementById("fpZone").textContent = `COEX Hall B · ${code.split("-")[0]}구역`;
 
   floatPopover.style.display = "block";

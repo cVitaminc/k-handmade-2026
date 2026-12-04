@@ -21,6 +21,7 @@ body {
   user-select: none;
 }
 
+/* Header: PC · 태블릿 · 모바일 전 구간 가로 넘침 방지 및 자동 줄바꿈 레이아웃 */
 header {
   background: #FFFFFF;
   border-bottom: 1px solid var(--border-color);
@@ -32,7 +33,9 @@ header {
   z-index: 30;
   flex-shrink: 0;
   width: 100%;
-  min-height: 42px;
+  max-width: 100vw;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .brand-badge {
@@ -55,9 +58,8 @@ header {
 .search-box {
   position: relative;
   width: 185px;
-  min-width: 130px;
-  flex-shrink: 0;
-  display: block;
+  min-width: 120px;
+  flex: 0 1 185px;
 }
 .search-box input {
   width: 100%;
@@ -80,8 +82,9 @@ header {
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
-  flex: 1 1 auto;
-  min-width: 220px;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 100%;
 }
 .category-bar.is-collapsed { display: none !important; }
 .btn-cat-toggle { flex-shrink: 0; }
@@ -94,7 +97,14 @@ header {
 .cat-chip.active { color: #FFFFFF; border-color: transparent; }
 .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-.toolbar-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
 .btn-tool {
   padding: 4px 8px; font-size: 11px; font-weight: 600;
   border: 1px solid #CBD5E1; border-radius: 6px; background: #FFFFFF; color: #334155; cursor: pointer; white-space: nowrap;
@@ -269,12 +279,13 @@ header {
 
 .mobile-open-list-btn, .mobile-collapse-btn, .mobile-backdrop { display: none; }
 
-@media (min-width: 769px) and (max-width: 1180px) {
+/* PC 중간 창 크기 및 태블릿(769px ~ 1440px): 상단 1줄(타이틀+검색+툴바) / 하단 2줄(카테고리 바)로 안정적 분리 */
+@media (min-width: 769px) and (max-width: 1440px) {
   .brand-badge { order: 1; }
   .search-box {
     order: 2;
-    flex: 1 1 180px;
-    max-width: 280px;
+    flex: 1 1 160px;
+    max-width: 260px;
   }
   .btn-cat-toggle { order: 3; }
   .toolbar-actions {
