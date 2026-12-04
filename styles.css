@@ -33,6 +33,12 @@ header {
   flex-shrink: 0;
 }
 
+/* 카테고리 바 접힘 상태 */
+.category-bar.is-collapsed {
+  display: none !important;
+}
+
+
 .brand-badge {
   display: flex;
   align-items: center;
