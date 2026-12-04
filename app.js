@@ -724,24 +724,16 @@ function syncTopPHeight() {
   const topPRow = document.getElementById("topPRow");
   if (!f57El || !topPRow || (!northARow && !a53El)) return;
 
-  // A-53 뒷면(북쪽 벽 외곽 상단 끝선) ~ F-57 아랫면(하단 끝선)까지 높이 계산
   const topEdge = northARow ? northARow.getBoundingClientRect().top : a53El.getBoundingClientRect().top;
   const bottomEdge = f57El.getBoundingClientRect().bottom;
   const exactHeight = Math.round((bottomEdge - topEdge) / scale);
 
+  topPRow.style.top = "0px";
   topPRow.querySelectorAll(".booth-cell").forEach(cell => {
     cell.style.height = `${exactHeight}px`;
   });
 }
 
-
-  const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a53El.getBoundingClientRect().top) / scale);
-  topPRow.querySelectorAll(".booth-cell").forEach(cell => {
-    cell.style.height = `${exactHeight}px`;
-  });
-}
-
-  
 function showHoverTooltip(e, code, vendor, cat) {
   document.getElementById("ttCode").textContent = code;
   document.getElementById("ttCat").textContent = cat.name;
@@ -1010,7 +1002,7 @@ toggleAllColorsBtn.addEventListener("click", () => {
 
 const toggleCategoryBarBtn = document.getElementById("toggleCategoryBarBtn");
 const categoryBar = document.getElementById("categoryBar");
-let isCategoryCollapsed = false;
+let isCategoryCollapsed = true;
 
 toggleCategoryBarBtn.addEventListener("click", () => {
   isCategoryCollapsed = !isCategoryCollapsed;
@@ -1018,7 +1010,6 @@ toggleCategoryBarBtn.addEventListener("click", () => {
   toggleCategoryBarBtn.classList.toggle("active", isCategoryCollapsed);
   toggleCategoryBarBtn.textContent = isCategoryCollapsed ? "카테고리 펼치기 ▼" : "카테고리 접기 ▲";
 });
-
 
 const searchInput = document.getElementById("searchInput");
 const searchClear = document.getElementById("searchClear");

@@ -33,12 +33,6 @@ header {
   flex-shrink: 0;
 }
 
-/* 카테고리 바 접힘 상태 */
-.category-bar.is-collapsed {
-  display: none !important;
-}
-
-
 .brand-badge {
   display: flex;
   align-items: center;
@@ -72,6 +66,9 @@ header {
 }
 
 .category-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; }
+.category-bar.is-collapsed { display: none !important; }
+.btn-cat-toggle { flex-shrink: 0; }
+
 .cat-chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
@@ -126,13 +123,24 @@ header {
 .bottom-left-p { display: flex; justify-content: flex-start; padding-left: 4px; }
 
 .center-hall { display: flex; flex-direction: column; }
-.north-zone-wrapper { position: relative; display: flex; align-items: flex-start; margin-bottom: 14px; }
 
+/* 상단 북쪽 영역: 북쪽 벽 A열(28px) + 복도(14px) 높이만 고정 확보하여 하단 F-57을 밀어내지 않음 */
+.north-zone-wrapper {
+  position: relative;
+  height: 42px;
+  margin-bottom: 0;
+}
+
+/* P-13 ~ P-19: A-53 윗면(top: 0)에서 F-57 아랫면까지 수직 확장 */
 .top-p-row {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   grid-template-columns: repeat(7, 88px);
   gap: 14px;
   align-items: stretch;
+  z-index: 6;
 }
 
 .north-a-row {
@@ -274,9 +282,15 @@ header {
     gap: 4px;
   }
 
-  /* 3줄: 카테고리는 위 기능들과 분리되어 자동 줄바꿈 배치 */
-  .category-bar {
+  /* 3줄: 카테고리 토글 및 카테고리 바 분리 배치 */
+  .btn-cat-toggle {
     order: 4;
+    width: 100%;
+    text-align: center;
+  }
+
+  .category-bar {
+    order: 5;
     flex: 0 0 100%;
     width: 100%;
     padding-top: 6px;
@@ -285,7 +299,6 @@ header {
     gap: 4px;
   }
 
-  /* 모바일 사이드바 드로어 및 접기/펼치기 버튼 유지 */
   .vertical-splitter { display: none; }
   .mobile-open-list-btn {
     display: inline-flex; align-items: center; gap: 4px;
@@ -306,6 +319,4 @@ header {
   .mobile-backdrop.active {
     display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 50;
   }
-
-
 }
