@@ -996,6 +996,18 @@ toggleAllColorsBtn.addEventListener("click", () => {
   mapStage.classList.toggle("show-all-colors", showAllColors);
 });
 
+const toggleCategoryBarBtn = document.getElementById("toggleCategoryBarBtn");
+const categoryBar = document.getElementById("categoryBar");
+let isCategoryCollapsed = false;
+
+toggleCategoryBarBtn.addEventListener("click", () => {
+  isCategoryCollapsed = !isCategoryCollapsed;
+  categoryBar.classList.toggle("is-collapsed", isCategoryCollapsed);
+  toggleCategoryBarBtn.classList.toggle("active", isCategoryCollapsed);
+  toggleCategoryBarBtn.textContent = isCategoryCollapsed ? "카테고리 펼치기 ▼" : "카테고리 접기 ▲";
+});
+
+
 const searchInput = document.getElementById("searchInput");
 const searchClear = document.getElementById("searchClear");
 searchInput.addEventListener("input", (e) => {
