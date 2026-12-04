@@ -717,18 +717,11 @@ function syncNorthAAlignment() {
   northARow.style.width = `${Math.round((a34Rect.right - f64Rect.left) / scale)}px`;
 }
 
-
 function syncTopPHeight() {
-  const a53El = document.querySelector('.booth-cell[data-code="A-53"]');
+  const a51El = document.querySelector('.booth-cell[data-code="A-51"]');
   const f57El = document.querySelector('.booth-cell[data-code="F-57"]');
   const topPRow = document.getElementById("topPRow");
-  if (!a53El || !f57El || !topPRow) return;
-
-  const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a53El.getBoundingClientRect().top) / scale);
-  topPRow.querySelectorAll(".booth-cell").forEach(cell => {
-    cell.style.height = `${exactHeight}px`;
-  });
-}
+  if (!a51El || !f57El || !topPRow) return;
 
   const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a51El.getBoundingClientRect().top) / scale);
   topPRow.querySelectorAll(".booth-cell").forEach(cell => {
