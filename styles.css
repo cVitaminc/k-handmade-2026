@@ -31,6 +31,8 @@ header {
   flex-wrap: wrap;
   z-index: 30;
   flex-shrink: 0;
+  width: 100%;
+  min-height: 42px;
 }
 
 .brand-badge {
@@ -45,19 +47,27 @@ header {
   padding: 4px 9px;
   border-radius: 6px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-badge .sub { font-weight: 600; font-size: 11px; color: #7F1D1D; }
 
-.search-box { position: relative; width: 190px; flex-shrink: 0; }
+.search-box {
+  position: relative;
+  width: 185px;
+  min-width: 130px;
+  flex-shrink: 0;
+  display: block;
+}
 .search-box input {
   width: 100%;
-  padding: 4px 24px 4px 9px;
+  padding: 5px 24px 5px 9px;
   font-size: 12px;
   border: 1px solid #CBD5E1;
   border-radius: 6px;
   outline: none;
   background: #F8FAFC;
+  color: #0F172A;
 }
 .search-box input:focus { border-color: #2563EB; background: #FFFFFF; }
 .search-clear {
@@ -65,7 +75,14 @@ header {
   border: none; background: none; color: #94A3B8; cursor: pointer; font-size: 12px; display: none;
 }
 
-.category-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; }
+.category-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 220px;
+}
 .category-bar.is-collapsed { display: none !important; }
 .btn-cat-toggle { flex-shrink: 0; }
 
@@ -77,10 +94,10 @@ header {
 .cat-chip.active { color: #FFFFFF; border-color: transparent; }
 .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-.toolbar-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.toolbar-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
 .btn-tool {
   padding: 4px 8px; font-size: 11px; font-weight: 600;
-  border: 1px solid #CBD5E1; border-radius: 6px; background: #FFFFFF; color: #334155; cursor: pointer;
+  border: 1px solid #CBD5E1; border-radius: 6px; background: #FFFFFF; color: #334155; cursor: pointer; white-space: nowrap;
 }
 .btn-tool.active { background: #1E293B; color: #FFFFFF; border-color: #1E293B; }
 
@@ -124,14 +141,12 @@ header {
 
 .center-hall { display: flex; flex-direction: column; }
 
-/* 상단 북쪽 영역: 북쪽 벽 A열(28px) + 복도(14px) 높이만 고정 확보하여 하단 F-57을 밀어내지 않음 */
 .north-zone-wrapper {
   position: relative;
   height: 42px;
   margin-bottom: 0;
 }
 
-/* P-13 ~ P-19: A-53 윗면(top: 0)에서 F-57 아랫면까지 수직 확장 */
 .top-p-row {
   position: absolute;
   top: 0;
@@ -254,20 +269,40 @@ header {
 
 .mobile-open-list-btn, .mobile-collapse-btn, .mobile-backdrop { display: none; }
 
+@media (min-width: 769px) and (max-width: 1180px) {
+  .brand-badge { order: 1; }
+  .search-box {
+    order: 2;
+    flex: 1 1 180px;
+    max-width: 280px;
+  }
+  .btn-cat-toggle { order: 3; }
+  .toolbar-actions {
+    order: 4;
+    margin-left: auto;
+  }
+  .category-bar {
+    order: 5;
+    flex: 0 0 100%;
+    width: 100%;
+    padding-top: 6px;
+    margin-top: 2px;
+    border-top: 1px dashed #E2E8F0;
+  }
+}
+
 @media (max-width: 768px) {
   header {
     padding: 8px 10px;
     gap: 6px;
   }
 
-  /* 1줄: 헤더 제목 유지 */
   .brand-badge {
     order: 1;
     width: 100%;
     justify-content: space-between;
   }
 
-  /* 2줄: 검색 + 전체색상표시 + 화면 비율 한 줄 배치 */
   .search-box {
     order: 2;
     flex: 1 1 110px;
@@ -282,7 +317,6 @@ header {
     gap: 4px;
   }
 
-  /* 3줄: 카테고리 토글 및 카테고리 바 분리 배치 */
   .btn-cat-toggle {
     order: 4;
     width: 100%;

@@ -622,6 +622,7 @@ function createBoothCell(code, options = {}) {
   cell.addEventListener("click", (e) => {
     if (dragMoved) return;
     e.stopPropagation();
+    hideHoverTooltip();
     openFloatPopover(code, vendor, cat, e.clientX + 10, e.clientY + 10);
   });
 
@@ -759,6 +760,7 @@ function moveHoverTooltip(e) {
 function hideHoverTooltip() { hoverTooltip.style.display = "none"; }
 
 function openFloatPopover(code, vendor, cat, posX, posY) {
+  hideHoverTooltip();
   selectedBoothCode = code;
   document.querySelectorAll(".booth-cell.is-selected").forEach(el => el.classList.remove("is-selected"));
   vendor.booths.forEach(bc => document.querySelectorAll(`.booth-cell[data-code="${bc}"]`).forEach(el => el.classList.add("is-selected")));
@@ -1002,14 +1004,20 @@ toggleAllColorsBtn.addEventListener("click", () => {
 
 const toggleCategoryBarBtn = document.getElementById("toggleCategoryBarBtn");
 const categoryBar = document.getElementById("categoryBar");
-let isCategoryCollapsed = true;
+let isCategoryCollapsed = window.innerWidth <= 768;
 
-toggleCategoryBarBtn.addEventListener("click", () => {
-  isCategoryCollapsed = !isCategoryCollapsed;
+function syncCategoryBarUI() {
   categoryBar.classList.toggle("is-collapsed", isCategoryCollapsed);
   toggleCategoryBarBtn.classList.toggle("active", isCategoryCollapsed);
   toggleCategoryBarBtn.textContent = isCategoryCollapsed ? "카테고리 펼치기 ▼" : "카테고리 접기 ▲";
+}
+
+toggleCategoryBarBtn.addEventListener("click", () => {
+  isCategoryCollapsed = !isCategoryCollapsed;
+  syncCategoryBarUI();
 });
+
+syncCategoryBarUI();
 
 const searchInput = document.getElementById("searchInput");
 const searchClear = document.getElementById("searchClear");
@@ -1057,6 +1065,16 @@ function collapseMobileSidebar() {
 }
 document.getElementById("mobileCollapseBtn").addEventListener("click", collapseMobileSidebar);
 mobileBackdrop.addEventListener("click", collapseMobileSidebar);
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    syncNorthAAlignment();
+    syncTopPHeight();
+    fitMapToViewport();
+  }, 150);
+});
 
 renderFloorplan();
 renderCategories();
