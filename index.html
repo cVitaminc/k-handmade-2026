@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>K-핸드메이드페어 2026 부스 배치도 (COEX Hall B)</title>
+  <link rel="stylesheet" href="./styles.css?v=1.0" />
+</head>
+<body>
+
+<header>
+  <div class="brand-badge">
+    K-핸드메이드페어 2026 <span class="sub">COEX B홀</span>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="부스명 또는 번호 검색 (예: L-52)" />
+    <button class="search-clear" id="searchClear" title="검색어 지우기">✕</button>
+  </div>
+
+  <div class="category-bar" id="categoryBar"></div>
+
+  <div class="toolbar-actions">
+    <button class="btn-tool" id="toggleAllColorsBtn" title="모든 부스의 카테고리 색상 한눈에 보기">전체 색상 표시</button>
+    <div class="zoom-group">
+      <button id="zoomOutBtn" title="축소">−</button>
+      <span class="zoom-label" id="zoomLabel">100%</span>
+      <button id="zoomInBtn" title="확대">+</button>
+      <button id="zoomResetBtn" title="화면 맞춤">맞춤</button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace" id="workspace">
+  <button class="mobile-open-list-btn" id="mobileOpenListBtn">◀ 부스 목록</button>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <div class="map-viewport" id="mapViewport">
+    <div class="map-stage" id="mapStage">
+      <div class="hall-header-strip">
+        <div class="hall-title">서울 코엑스 1층 B홀 (COEX HALL B) 부스 배치도</div>
+        <div class="hall-guide">
+          💡 <b>마우스 오버</b>: 카테고리 색상 &amp; 부스명 · <b>클릭</b>: 상세 팝업 · 드래그 이동 / 핀치·휠 줌
+        </div>
+      </div>
+
+      <div class="floorplan-body">
+        <div class="left-wing">
+          <div class="facility-row">
+            <div class="facility-box facility-cafeteria">
+              카페테리아<span class="facility-sub">CAFETERIA</span>
+            </div>
+            <div class="left-p-col" id="leftTopPGrid"></div>
+          </div>
+
+          <div class="facility-row">
+            <div class="facility-box facility-seminar">
+              세미나장<span class="facility-sub">SEMINAR HALL</span>
+            </div>
+          </div>
+
+          <div class="bottom-left-p">
+            <div class="left-p-col" id="leftBottomPGrid"></div>
+          </div>
+        </div>
+
+        <div class="center-hall">
+          <div class="north-zone-wrapper" id="northZoneWrapper">
+            <div class="top-p-row" id="topPRow"></div>
+            <div class="north-a-row" id="northARow"></div>
+          </div>
+          <div class="islands-matrix" id="islandsMatrix"></div>
+        </div>
+
+        <div class="right-wing-a">
+          <div class="a-col-grid" id="rightAColGrid"></div>
+        </div>
+      </div>
+
+      <div class="south-wall-bar">
+        <div class="entrance-badge">출입구 Entrance / Exit</div>
+        <div class="service-badge">서비스센터</div>
+        <div class="entrance-badge">출입구 Entrance / Exit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vertical-splitter" id="verticalSplitter" title="드래그하여 목록 너비 조절"></div>
+
+  <aside class="right-sidebar mobile-collapsed" id="rightSidebar">
+    <div class="sidebar-header">
+      <button class="mobile-collapse-btn" id="mobileCollapseBtn" title="목록 접기">▶ 접기</button>
+      <h2>출품업체 목록</h2>
+      <span class="count-pill" id="vendorCount">0개</span>
+    </div>
+    <div class="vendor-list" id="vendorList"></div>
+  </aside>
+</div>
+
+<div class="hover-tooltip" id="hoverTooltip">
+  <div class="tt-top">
+    <span class="tt-code" id="ttCode"></span>
+    <span class="tt-cat" id="ttCat"></span>
+  </div>
+  <div class="tt-name" id="ttName"></div>
+  <div class="tt-en" id="ttEn"></div>
+</div>
+
+<div class="float-popover" id="floatPopover">
+  <div class="fp-header" id="fpHeader">
+    <span id="fpCategory">카테고리</span>
+    <button class="fp-close" id="fpClose" title="닫기 (ESC)">✕</button>
+  </div>
+  <div class="fp-body">
+    <div class="fp-title" id="fpTitle">부스명</div>
+    <div class="fp-en" id="fpEn">English Name</div>
+    <div class="fp-meta">
+      <span class="fp-meta-label">부스 번호</span>
+      <span class="fp-meta-val" id="fpBooth">-</span>
+      <span class="fp-meta-label">부스 규모</span>
+      <span class="fp-meta-val" id="fpSize">1부스 (표준)</span>
+      <span class="fp-meta-label">전시 구역</span>
+      <span class="fp-meta-val" id="fpZone">COEX Hall B</span>
+    </div>
+  </div>
+</div>
+
+<script src="./data.js?v=1.0"></script>
+<script src="./app.js?v=1.0"></script>
+</body>
+</html>
