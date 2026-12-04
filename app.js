@@ -718,10 +718,22 @@ function syncNorthAAlignment() {
 }
 
 function syncTopPHeight() {
+  const northARow = document.getElementById("northARow");
   const a53El = document.querySelector('.booth-cell[data-code="A-53"]');
   const f57El = document.querySelector('.booth-cell[data-code="F-57"]');
   const topPRow = document.getElementById("topPRow");
-  if (!a53El || !f57El || !topPRow) return;
+  if (!f57El || !topPRow || (!northARow && !a53El)) return;
+
+  // A-53 뒷면(북쪽 벽 외곽 상단 끝선) ~ F-57 아랫면(하단 끝선)까지 높이 계산
+  const topEdge = northARow ? northARow.getBoundingClientRect().top : a53El.getBoundingClientRect().top;
+  const bottomEdge = f57El.getBoundingClientRect().bottom;
+  const exactHeight = Math.round((bottomEdge - topEdge) / scale);
+
+  topPRow.querySelectorAll(".booth-cell").forEach(cell => {
+    cell.style.height = `${exactHeight}px`;
+  });
+}
+
 
   const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a53El.getBoundingClientRect().top) / scale);
   topPRow.querySelectorAll(".booth-cell").forEach(cell => {
