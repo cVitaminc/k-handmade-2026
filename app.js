@@ -718,17 +718,18 @@ function syncNorthAAlignment() {
 }
 
 function syncTopPHeight() {
-  const a51El = document.querySelector('.booth-cell[data-code="A-51"]');
+  const a53El = document.querySelector('.booth-cell[data-code="A-53"]');
   const f57El = document.querySelector('.booth-cell[data-code="F-57"]');
   const topPRow = document.getElementById("topPRow");
-  if (!a51El || !f57El || !topPRow) return;
+  if (!a53El || !f57El || !topPRow) return;
 
-  const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a51El.getBoundingClientRect().top) / scale);
+  const exactHeight = Math.round((f57El.getBoundingClientRect().bottom - a53El.getBoundingClientRect().top) / scale);
   topPRow.querySelectorAll(".booth-cell").forEach(cell => {
     cell.style.height = `${exactHeight}px`;
   });
 }
 
+  
 function showHoverTooltip(e, code, vendor, cat) {
   document.getElementById("ttCode").textContent = code;
   document.getElementById("ttCat").textContent = cat.name;
