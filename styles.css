@@ -240,7 +240,47 @@ header {
 
 .mobile-open-list-btn, .mobile-collapse-btn, .mobile-backdrop { display: none; }
 
+
 @media (max-width: 768px) {
+  header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  /* 1줄: 헤더 제목 유지 */
+  .brand-badge {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* 2줄: 검색 + 전체색상표시 + 화면 비율 한 줄 배치 */
+  .search-box {
+    order: 2;
+    flex: 1 1 110px;
+    width: auto;
+    min-width: 105px;
+  }
+
+  .toolbar-actions {
+    order: 3;
+    margin-left: 0;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  /* 3줄: 카테고리는 위 기능들과 분리되어 자동 줄바꿈 배치 */
+  .category-bar {
+    order: 4;
+    flex: 0 0 100%;
+    width: 100%;
+    padding-top: 6px;
+    margin-top: 2px;
+    border-top: 1px dashed #E2E8F0;
+    gap: 4px;
+  }
+
+  /* 모바일 사이드바 드로어 및 접기/펼치기 버튼 유지 */
   .vertical-splitter { display: none; }
   .mobile-open-list-btn {
     display: inline-flex; align-items: center; gap: 4px;
